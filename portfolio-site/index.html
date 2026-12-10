@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Hugo Iwaszkiw</title>
+<meta name="claude:search" content="Portfolio en ligne d'un graphiste freelance : identités visuelles, supports imprimés et réseaux sociaux, avec une section 3D et montage vidéo en préparation. Page qui défile sur un fond de papier quadrillé, titres en slab épais et surlignage jaune, comme un carnet de croquis.">
+<meta name="description" content="Hugo Iwaszkiw, graphiste à Bordeaux (Studio Cancri) : identité graphique, supports, 3D et montage vidéo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carnet de graphiste, sobre et un peu bricolé
+   IDEA: le parchemin quadrillé du portfolio papier, déroulé en page web
+   PICTURE: les planches projets elles-mêmes, en grand
+   COLOUR and TYPE: papier quadrillé, encre noire, surligneur jaune ; Zilla Slab + Josefin Sans
+   LAYOUT: une colonne qui défile, sections séparées comme des feuilles */
+:root{color-scheme:light dark;--bg:light-dark(#f1ede3,#1b1a17);--ink:light-dark(#1d1b18,#ece7da);--soft:light-dark(#5d5850,#b3ad9f);--line:light-dark(#d6d0c2,#2e2c27);--card:light-dark(#e3e0d8,#26241f);--hl:light-dark(#ecea7a,#8f8b1f);--tag:light-dark(#f6e3b4,#4a3d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:300 17px/1.6 "Josefin Sans",system-ui,sans-serif;overflow-x:clip;background:var(--bg) repeating-linear-gradient(0deg,transparent 0 47px,var(--line) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,var(--line) 47px 48px);background-color:var(--bg)}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,6vw,52px);text-align:center}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,7vw,96px) 0}
+.hl{background:linear-gradient(transparent 55%,var(--hl) 55% 90%,transparent 90%);padding:0 .15em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:58px}
+nav b{font-family:"Zilla Slab",serif;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-weight:400;padding:10px 0}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:4px}
+@media(max-width:600px){nav a{font-size:15px}nav b{width:100%}}
+</style>
+<nav><div class="wrap"><b>Hugo Iwaszkiw</b><a href="#projets">Projets</a><a href="#3d-video">3D &amp; vidéo</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{padding-top:clamp(40px,8vw,110px)}
+.hero h1{font-size:clamp(64px,15vw,170px);letter-spacing:-.02em}
+.name{font-size:clamp(24px,4.4vw,46px);letter-spacing:.06em;margin:-.15em 0 0 .3em;font-weight:300}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:clamp(36px,6vw,72px);align-items:start}
+.about{background:var(--card);border-radius:18px;padding:24px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;box-shadow:4px 6px 0 rgb(0 0 0 / .12);position:relative}
+.about::before{content:"";position:absolute;top:-14px;left:50%;width:14px;height:28px;border:3px solid var(--soft);border-radius:8px;transform:translateX(-50%)}
+.about img{width:120px;aspect-ratio:8/9;object-fit:cover;border-radius:6px;border:3px solid var(--ink)}
+.about h3{font-size:22px;margin-bottom:8px}
+.about p{margin:0}
+.side h3{font-size:22px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{background:var(--card);border-radius:999px;padding:6px 14px 4px;font-weight:400;font-size:15px}
+.chips li.new{background:var(--tag)}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+@media(max-width:460px){.about{grid-template-columns:1fr}.about img{width:110px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <h1>portfolio</h1>
+  <p class="name">HUGO IWASZKIW</p>
+  <div class="intro">
+    <div class="about">
+      <img src="img/hugo.jpg" alt="Portrait de Hugo Iwaszkiw">
+      <div>
+        <h3><span class="hl">À propos de moi</span></h3>
+        <p>Passionné par la création visuelle depuis toujours, je conçois des logos, affiches et supports de communication. Formé en art et en communication, je cherche à enrichir mes compétences et à évoluer à travers des projets créatifs variés. Aujourd'hui, je touche aussi de plus en plus à la 3D et au montage vidéo.</p>
+      </div>
+    </div>
+    <div class="side">
+      <h3><span class="hl">Ce que je fais</span></h3>
+      <ul class="chips">
+        <li>Identité graphique</li><li>Logos</li><li>Affiches &amp; flyers</li><li>Signalétique</li><li>Posts Instagram</li><li class="new">3D (Blender)</li><li class="new">Montage vidéo</li>
+      </ul>
+      <h3><span class="hl">Outils</span></h3>
+      <ul class="chips"><li>Illustrator</li><li>Premiere Pro</li><li>Blender</li></ul>
+      <h3><span class="hl">Passions</span></h3>
+      <ul class="chips"><li>L'art</li><li>La randonnée</li><li>Les jeux vidéo</li></ul>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.cat{margin:clamp(30px,5vw,60px) 0 clamp(24px,4vw,40px)}
+.cat small{display:block;text-align:center;font-size:clamp(18px,3vw,26px);color:var(--soft);margin-top:6px}
+.proj{margin:0 0 clamp(48px,7vw,90px)}
+.ph{display:flex;flex-wrap:wrap;align-items:end;gap:6px 16px;margin-bottom:14px}
+.ph h3{font-size:clamp(26px,4vw,38px)}
+.ph span{color:var(--soft)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:clamp(16px,3vw,32px);align-items:start}
+.plate{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:5px 7px 0 rgb(0 0 0 / .14)}
+.plate img{display:block;width:100%;height:auto}
+.info{background:var(--card);border-radius:14px;padding:20px;position:sticky;top:80px}
+.info h4{font:600 15px/1.3 "Josefin Sans",sans-serif;margin:0 0 6px}
+.info ul{margin:0 0 16px;padding-left:18px}
+.info p{margin:0 0 16px}
+.info :last-child{margin-bottom:0}
+@media(max-width:820px){.pg{grid-template-columns:1fr}.info{position:static;order:-1}}
+</style>
+<main id="projets" class="band"><div class="wrap">
+  <div class="cat"><h2>Création d'identité graphique</h2></div>
+  <div id="ident"></div>
+  <div class="cat"><h2>Création de supports</h2><small><span class="hl">affiches, pancartes, réseaux sociaux…</span></small></div>
+  <div id="supp"></div>
+</div></main>
+
+<style>
+.wip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,28px);margin-top:clamp(28px,4vw,44px)}
+.slot{border:2px dashed var(--soft);border-radius:16px;padding:24px;min-height:240px;display:flex;flex-direction:column;justify-content:end;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.slot h3{font-size:28px;margin-bottom:8px}
+.slot p{margin:0;color:var(--soft)}
+.badge{align-self:start;margin-bottom:auto;background:var(--hl);color:var(--ink);font-weight:600;font-size:14px;border-radius:6px;padding:5px 10px 3px}
+.lead{text-align:center;max-width:620px;margin:14px auto 0}
+@media(max-width:640px){.wip{grid-template-columns:1fr}}
+</style>
+<section id="3d-video" class="band"><div class="wrap">
+  <h2>3D &amp; montage vidéo</h2>
+  <p class="lead">Je m'oriente de plus en plus vers la 3D et la vidéo. Les premiers projets arrivent bientôt ici.</p>
+  <div class="wip">
+    <div class="slot"><span class="badge">En cours</span><h3>3D</h3><p>Modélisation et rendus sous Blender, avec un rendu peint / dessiné.</p></div>
+    <div class="slot"><span class="badge">En cours</span><h3>Montage vidéo</h3><p>Montages sous Premiere Pro : formats courts, réseaux sociaux, YouTube.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{text-align:center}
+.contact p{margin:14px 0 0}
+.mail{display:inline-block;margin-top:22px;font:700 clamp(20px,3.4vw,30px)/1.2 "Zilla Slab",serif;text-decoration:none;background:var(--hl);color:var(--ink);padding:12px 20px 10px;border-radius:10px;overflow-wrap:anywhere;box-shadow:4px 5px 0 var(--ink)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px}
+</style>
+<section id="contact" class="band contact"><div class="wrap">
+  <h2>On travaille ensemble ?</h2>
+  <p>Logo, identité, affiche, contenu pour les réseaux : écris-moi.</p>
+  <a class="mail" href="mailto:hugo.iwaszkiw@icloud.com">hugo.iwaszkiw@icloud.com</a>
+  <p>Studio Cancri · Bordeaux</p>
+</div></section>
+<footer>© <span id="y"></span> Hugo Iwaszkiw · Studio Cancri</footer>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog::backdrop{background:rgb(0 0 0 / .85)}
+.lb{width:100%;height:100%;overflow:auto;display:flex;justify-content:center;padding:56px 12px 24px}
+.lb img{max-width:min(1292px,100%);height:auto;align-self:start}
+.x{position:fixed;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:1;cursor:pointer}
+</style>
+<dialog id="dlg"><div class="lb"><img id="dimg" alt=""></div><button class="x" id="close" aria-label="Fermer">×</button></dialog>
+
+<script>
+{
+const P=[
+ {g:'ident',id:'libroire',t:'Le Libroire',k:'Librairie',img:'img/libroire.jpg',
+  ctx:"Un ami a lancé son entreprise autour des livres : il fallait lui créer une identité de A à Z.",
+  m:["Image professionnelle, élégante et intemporelle","Symboliser le lieu ainsi que les livres"],
+  l:"Logo (3 versions), déclinaisons couleurs, cartes de visite, marque-page, profil Instagram"},
+ {g:'ident',id:'dance-machine',t:'Dance Machine 80’s',k:'Laverie',img:'img/dance-machine.jpg',
+  ctx:"Identité pour une laverie qui veut sortir du lot.",
+  m:["Casser les codes traditionnels de la laverie","Évoquer un lieu dynamique, chaleureux et accessible"],
+  l:"Logo (3 déclinaisons), carte de fidélité, gobelet, t-shirt"},
+ {g:'supp',id:'le-cube',t:'Le Cube',k:'Boutique de créateurs',img:'img/le-cube.jpg',
+  ctx:"Une boutique de créateurs bordelais, qui sert aussi de salle privatisable pour les événements.",
+  m:["Faire connaître le lieu et ses deux usages","Guider les visiteurs entre boutique, salon et bar"],
+  l:"Flyers promotionnels, pancartes de signalisation, propositions de posts Instagram"},
+ {g:'supp',id:'hans',t:'Hans',k:'Burgers · community management',img:'img/hans.jpg',
+  ctx:"Dans le cadre de mon alternance chez Hans, j'occupe un poste de community manager.",
+  m:["Gérer et alimenter les réseaux sociaux","Créer des visuels fidèles à l'univers de la marque"],
+  l:"Posts et stories Instagram, visuels saisonniers"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const g of ['ident','supp']){
+  document.getElementById(g).innerHTML=P.filter(p=>p.g===g).map(p=>`
+  <article class="proj" id="${p.id}">
+    <div class="ph"><h3>${esc(p.t)}</h3><span>${esc(p.k)}</span></div>
+    <div class="pg">
+      <button class="plate" data-src="${p.img}" aria-label="Agrandir la planche ${esc(p.t)}"><img src="${p.img}" alt="Planche du projet ${esc(p.t)}" loading="lazy"></button>
+      <div class="info">
+        <h4><span class="hl">Contexte</span></h4><p>${esc(p.ctx)}</p>
+        <h4><span class="hl">Missions</span></h4><ul>${p.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <h4><span class="hl">Livrables</span></h4><p>${esc(p.l)}</p>
+      </div>
+    </div>
+  </article>`).join('');
+}
+const dlg=document.getElementById('dlg'),dimg=document.getElementById('dimg');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.plate');
+  if(b){dimg.src=b.dataset.src;dimg.alt=b.getAttribute('aria-label');try{dlg.showModal()}catch(_){}}
+});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target.classList.contains('lb'))dlg.close()});
+document.getElementById('y').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
