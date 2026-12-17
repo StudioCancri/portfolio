@@ -227,13 +227,16 @@ a{color:inherit}
 .story:hover img{transform:scale(1.03)}
 .fl{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--encre);background:var(--papier);color:var(--encre);display:grid;place-items:center;cursor:pointer;z-index:2}
 .fl.g{left:-10px}.fl.d{right:-10px}
+.glisse{display:none;align-items:center;justify-content:center;gap:10px;margin-top:12px;font-size:.85rem;opacity:.75}
+.glisse .fleche{display:inline-block;animation:glisse 1.4s ease-in-out infinite}
+@keyframes glisse{50%{transform:translateX(6px)}}
 #lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
 #lb::backdrop{background:rgb(10 10 10 / .88)}
 #lb .lb-in{width:100%;height:100%;display:grid;place-items:center;padding:24px}
 #lb img{max-width:100%;max-height:calc(100vh - 48px);width:auto;height:auto;box-shadow:0 20px 50px rgb(0 0 0 / .5)}
 #lbFermer{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:24px;cursor:pointer}
 .vide{grid-column:1/-1;padding:60px 0;text-align:center;font:italic 400 26px/1.2 "Instrument Serif",serif;color:var(--doux)}
-@media(max-width:900px){.projet,.projet.large,.affiche-p,.galerie.sel .projet{grid-column:span 6}.fl{display:none}}
+@media(max-width:900px){.projet,.projet.large,.affiche-p,.galerie.sel .projet{grid-column:span 6}.fl{display:none}.story{height:min(100vw,440px)}.glisse{display:flex}}
 @media(max-width:600px){.projet,.projet.large,.galerie.sel .projet{grid-column:1/-1}.affiche-p,.photo-p,.galerie.sel .affiche-p{grid-column:span 6}}
 </style>
 <section class="sec" id="work"><div class="wrap">
@@ -478,7 +481,7 @@ const PROJETS=[
   {nom:'True Event',type:{fr:'Organisation d\'événements',en:'Event planning'},cat:'logo',v:[{src:'img/logos/te.webp',style:'haut'}]},
   {nom:'True Studio',type:{fr:'Vidéo événementielle',en:'Event filming'},cat:'logo',large:true,v:[{src:'img/logos/true.webp'}]},
   // Cartes de fidélité (clic = la carte se retourne)
-  {nom:'MOME × Lunat',type:{fr:'Carte NFC',en:'NFC card'},cat:'carte',sel:true,recto:'img/cartes/mome-recto.webp',verso:'img/cartes/mome-verso.webp',ratio:867/549},
+  {nom:'MOME × Lunat',type:{fr:'Carte NFC',en:'NFC card'},cat:'carte',sel:true,recto:'img/cartes/mome-recto.webp',verso:'img/cartes/mome-verso.webp',ratio:867/548},
   {nom:"Dance Machine 80's",type:{fr:'Carte de fidélité',en:'Loyalty card'},cat:'carte',recto:'img/cartes/dm-recto.webp',verso:'img/cartes/dm-verso.webp',ratio:865/560},
   {nom:'Bioburger',type:{fr:'Carte VIP',en:'VIP card'},cat:'carte',recto:'img/cartes/bb-recto.webp',verso:'img/cartes/bb-verso.webp',ratio:861/558},
   // Réseaux sociaux
@@ -504,6 +507,7 @@ function rendu(p){
   <button type="button" class="tuile zoom photo-t" data-grand="${p.photo}" aria-label="${n} : voir en grand"><img class="vu photo" src="${p.photo}" alt="${n}" loading="lazy"></button>${legende(p)}</figure>`;
   if(p.stories)return `<figure class="projet stories-p" ${attr}>
   <div class="carrousel"><div class="piste">${p.stories.map((src,j)=>`<button type="button" class="story zoom" data-grand="${src}" aria-label="${n}, story ${j+1} : voir en grand"><img src="${src}" alt="${n}, story ${j+1}" loading="lazy"></button>`).join('')}</div>
+  <p class="glisse" aria-hidden="true"><span class="compte">1 / ${p.stories.length}</span><span data-fr="Glissez pour voir la suite" data-en="Swipe to see more">${langue==='en'?'Swipe to see more':'Glissez pour voir la suite'}</span><span class="fleche">→</span></p>
   <button type="button" class="fl g" aria-label="Précédent">${ICO_G}</button><button type="button" class="fl d" aria-label="Suivant">${ICO_D}</button></div>${legende(p)}</figure>`;
   if(p.src)return `<figure class="projet affiche-p" ${attr}>
   <button type="button" class="tuile affiche-t zoom" data-grand="${p.src}" aria-label="${n} : voir en grand"><img class="vu photo" src="${p.src}" alt="Affiche ${n}" loading="lazy"></button>${legende(p)}</figure>`;
@@ -622,6 +626,13 @@ addEventListener('pointerdown',e=>{
   tache(e.clientX,e.clientY);
 });
 }
+</script>
+<script>
+(()=>{const calmeM=matchMedia('(prefers-reduced-motion: reduce)');
+function init(){document.querySelectorAll('.carrousel').forEach(c=>{if(c.dataset.ok)return;c.dataset.ok=1;const pi=c.querySelector('.piste'),cp=c.querySelector('.compte');if(!pi)return;const n=pi.children.length;
+pi.addEventListener('scroll',()=>{const w=pi.children[0].getBoundingClientRect().width+14;const i=Math.min(n,Math.round(pi.scrollLeft/w)+1);if(cp)cp.textContent=i+' / '+n},{passive:true});
+if(!calmeM.matches&&matchMedia('(max-width:900px)').matches){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>{pi.scrollBy({left:90,behavior:'smooth'});setTimeout(()=>pi.scrollBy({left:-90,behavior:'smooth'}),550)},300)}},{threshold:.6});io.observe(pi)}})}
+init();new MutationObserver(init).observe(document.body,{childList:true,subtree:true})})();
 </script>
 </body>
 </html>
