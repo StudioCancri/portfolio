@@ -3,55 +3,624 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portfolio Hugo Iwaszkiw</title>
-<meta name="claude:search" content="Portfolio de graphiste présenté tel quel : les planches du portfolio papier défilent les unes sous les autres sur fond quadrillé crème. Identités visuelles, supports imprimés, posts réseaux sociaux et projets perso, puis une page 3D et montage vidéo à venir et un contact.">
-<meta name="description" content="Hugo Iwaszkiw, graphiste à Bordeaux (Studio Cancri) : identité graphique, supports, affiches, 3D et montage vidéo.">
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<title>Hugo Iwaszkiw · Graphiste freelance à Bordeaux</title>
+<meta name="claude:search" content="Portfolio de graphiste freelance à Bordeaux sur fond blanc taché d'encre : accroche et boutons dès l'accueil, petite annonce à languettes détachables qui sert de menu, timbre-photo dans À propos, étude de cas d'une signalétique de boutique, galerie filtrable de logos, cartes de fidélité, affiches et stories, formulaire de contact. Bilingue français / anglais.">
+<meta name="description" content="Hugo Iwaszkiw, graphiste freelance à Bordeaux (Studio Cancri) : logos, affiches, signalétique et visuels pour les réseaux sociaux.">
+<!-- Aperçu quand le lien est partagé (Facebook, Instagram, WhatsApp…). Change l'adresse si ton site en a une autre. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hugo Iwaszkiw · Graphiste freelance à Bordeaux">
+<meta property="og:description" content="Logos, affiches, signalétique et visuels pour les réseaux sociaux. Studio Cancri.">
+<meta property="og:image" content="https://portfolio-studiocancri.vercel.app/img/og.jpg">
+<meta property="og:url" content="https://portfolio-studiocancri.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logos/cancri-rond.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ecebd9;--ink:#1d1b18;--line:#d3d1bd;--hl:#e3e46b;--card:#dddcd2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 18px/1.55 "Josefin Sans",system-ui,sans-serif}
-.pages{max-width:1920px;margin:0 auto}
-.pages a{display:block}
-.pages img{display:block;width:100%;height:auto}
-.end{max-width:1920px;margin:0 auto;aspect-ratio:16/9;min-height:560px;padding:clamp(28px,5vw,90px) clamp(18px,6vw,120px);display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vw,44px);background:var(--bg) repeating-linear-gradient(0deg,transparent 0 59px,var(--line) 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,var(--line) 59px 60px);background-color:var(--bg)}
-h2{font:700 clamp(30px,5.4vw,84px)/1.05 "Zilla Slab",Georgia,serif;margin:0;text-align:center}
-.hl{background:linear-gradient(transparent 55%,var(--hl) 55% 92%,transparent 92%);padding:0 .15em}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,36px)}
-.slot{background:var(--card);border-radius:18px;padding:clamp(16px,2vw,28px);box-shadow:4px 6px 0 rgb(0 0 0 / .1)}
-.slot b{font:400 clamp(20px,2.2vw,32px)/1.2 "Josefin Sans",sans-serif}
-.slot p{margin:6px 0 0}
-.soon{display:inline-block;background:var(--hl);font-weight:400;font-size:14px;border-radius:5px;padding:3px 9px 1px;margin-left:8px;vertical-align:middle}
-.contact{text-align:center}
-.contact a{color:inherit}
-.mail{display:inline-block;margin-top:10px;font:700 clamp(18px,2.4vw,34px)/1.2 "Zilla Slab",serif;text-decoration:none;background:var(--hl);padding:10px 18px 8px;border-radius:8px;box-shadow:4px 5px 0 var(--ink);overflow-wrap:anywhere}
-.small{font-size:15px;margin-top:16px}
-@media(max-width:640px){.row{grid-template-columns:1fr}.end{aspect-ratio:auto}}
+/* VOICE: carnet d'artiste, sobre, un geste d'encre
+   IDEA: une feuille blanche tachée d'encre, avec une petite annonce à languettes punaisée dessus
+   PICTURE: la grosse tache d'encre d'Hugo sur fond blanc
+   COLOUR and TYPE: blanc, encre noire ; Inter pour le texte, Instrument Serif pour les touches manuscrites
+   LAYOUT: accueil avec accroche, À propos, Travail (étude de cas + galerie), Contact */
+:root{--papier:#ffffff;--encre:#141414;--doux:#5a5750;--creme:#f4f2ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border:1.5px solid var(--encre);border-radius:999px;font:500 15px/1 Inter,sans-serif;text-decoration:none;background:var(--papier);color:var(--encre);cursor:pointer;transition:background .2s,color .2s}
+.bouton:hover,.bouton.plein{background:var(--encre);color:var(--papier)}
+.bouton.plein:hover{background:var(--papier);color:var(--encre)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main class="pages" id="pages"></main>
 
-<section class="end">
-  <h2><span class="hl">3D &amp; montage vidéo</span></h2>
-  <div class="row">
-    <div class="slot"><b>3D</b><span class="soon">bientôt</span><p>Je touche de plus en plus à la 3D sous Blender : modélisation et rendus au style peint / dessiné.</p></div>
-    <div class="slot"><b>Montage vidéo</b><span class="soon">bientôt</span><p>Montages sous Premiere Pro : formats courts, réseaux sociaux et YouTube.</p></div>
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px;max-width:none}
+.logo{pointer-events:auto;width:52px;height:52px;display:block;flex:none;transition:opacity .2s linear}
+.logo img{width:100%;height:100%;display:block}
+.langue{pointer-events:auto;display:flex;margin-left:auto;border:1.5px solid var(--encre);border-radius:999px;overflow:hidden;background:var(--papier)}
+.langue button{font:600 12px/1 Inter,sans-serif;background:none;border:0;padding:8px 11px;cursor:pointer;color:var(--encre);min-height:34px}
+.langue button[aria-pressed=true]{background:var(--encre);color:var(--papier)}
+@media(max-width:560px){.logo{width:44px;height:44px}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#accueil" aria-label="Studio Cancri, retour en haut"><img src="img/logos/cancri-rond.webp" alt="" width="52" height="52"></a>
+  <div class="langue" role="group" aria-label="Langue">
+    <button type="button" data-l="fr" aria-pressed="true">FR</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
   </div>
-  <div class="contact">
-    <p>Un projet ? Écris-moi :</p>
-    <a class="mail" href="mailto:hugo.iwaszkiw@icloud.com">hugo.iwaszkiw@icloud.com</a>
-    <p class="small">Studio Cancri · Bordeaux · Je développe aussi <a href="https://lunat.fr">Lunat</a></p>
+</div></header>
+
+<style>
+/* Petite annonce à languettes : en grand sur l'accueil, puis rangée derrière un bouton « Menu » */
+.annonce{position:fixed;z-index:25;top:78px;left:max(3vw,16px);width:204px;transform:rotate(-3deg);transform-origin:20% 0;transition:transform .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),opacity .3s;filter:drop-shadow(2px 5px 6px rgb(0 0 0 / .18));opacity:0;animation:apparait .8s .9s ease-out forwards}
+.annonce::before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e05a3a,#9c2c16);box-shadow:0 2px 2px rgb(0 0 0 / .3);z-index:2}
+.annonce.range{transform:translateY(-160%) rotate(-8deg);opacity:0!important;visibility:hidden;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s .45s}
+.annonce.range.ouvert{top:66px;transform:rotate(-3deg);opacity:1!important;visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.feuille{background:#f7f6f2;padding:20px 14px 12px;text-align:center;font-family:"Instrument Serif",Georgia,serif;font-size:23px;line-height:1;letter-spacing:-.3px;background-image:linear-gradient(180deg,rgb(0 0 0 / .02),transparent 40%)}
+.feuille small{display:block;font:500 11px/1.3 Inter,sans-serif;letter-spacing:.2px;color:var(--doux);margin-top:10px}
+.bandes{display:flex}
+.bande{flex:1;position:relative;height:88px;padding:0;border:0;background:#f7f6f2;cursor:pointer;border-left:1px dashed rgb(0 0 0 / .22);color:var(--encre);transform-origin:50% 0}
+.bande:first-child{border-left:0}
+.bande span{position:absolute;inset:8px 0;writing-mode:vertical-rl;transform:rotate(180deg);font:500 12px/1 Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.bande:hover{background:#fbfaf7}
+.bande.partie{visibility:hidden}
+.morceau{position:fixed;z-index:30;pointer-events:none;background:#f7f6f2;box-shadow:1px 3px 5px rgb(0 0 0 / .2)}
+.morceau span{position:absolute;inset:8px 0;writing-mode:vertical-rl;transform:rotate(180deg);font:500 12px/1 Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.bande.repousse{animation:repousse .5s ease-out}
+@keyframes repousse{from{opacity:0;transform:scaleY(.6)}to{opacity:1;transform:none}}
+@keyframes apparait{to{opacity:1}}
+.menu-btn{position:fixed;z-index:26;top:12px;left:max(3vw,16px);min-height:44px;padding:10px 16px 9px;border:0;background:#f7f6f2;font:400 20px/1 "Instrument Serif",Georgia,serif;color:var(--encre);cursor:pointer;transform:rotate(-3deg) translateY(-150%);transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:2px 4px 8px rgb(0 0 0 / .18)}
+.menu-btn::before{content:"";position:absolute;top:-5px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e05a3a,#9c2c16)}
+.menu-btn.visible{transform:rotate(-3deg)}
+@media(max-width:600px){.annonce{width:184px;top:74px}.feuille{font-size:21px;padding:18px 12px 10px}.bande{height:84px}}
+</style>
+<div class="encre" id="encre" aria-hidden="true"></div>
+<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="annonce" data-fr="Menu" data-en="Menu">Menu</button>
+<nav class="annonce" id="annonce" aria-label="Menu">
+  <div class="feuille">
+    <span data-fr="Besoin d'un graphiste ?" data-en="Need a designer?">Besoin d'un graphiste ?</span>
+    <small data-fr="Servez-vous, détachez une languette" data-en="Help yourself, tear off a tab">Servez-vous, détachez une languette</small>
+  </div>
+  <div class="bandes">
+    <button class="bande" type="button" data-cible="about"><span data-fr="À propos" data-en="About">À propos</span></button>
+    <button class="bande" type="button" data-cible="work"><span data-fr="Travail" data-en="Work">Travail</span></button>
+    <button class="bande" type="button" data-cible="contact"><span data-fr="Contact" data-en="Contact">Contact</span></button>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vw,30px);padding:90px 18px 60px;text-align:center}
+.encre{position:fixed;left:-14%;right:-14%;top:-6%;height:162vh;z-index:-1;pointer-events:none;background:url(img/encre.webp) center/cover no-repeat;opacity:0;transition:opacity 1.3s ease-out;will-change:transform,opacity}
+.titre{width:min(60vw,880px);height:auto;opacity:0;transform:translateY(12px);animation:monte .9s .5s cubic-bezier(.2,.7,.2,1) forwards;pointer-events:none;user-select:none}
+.accroche{opacity:0;animation:monte .9s .8s cubic-bezier(.2,.7,.2,1) forwards;transform:translateY(12px)}
+.accroche p{margin:0 auto 18px;max-width:560px;font-size:clamp(17px,1.6vw,20px);line-height:1.45;background:rgb(255 255 255 / .75);padding:6px 12px;border-radius:6px}
+.accroche p b{font-weight:600}
+.accroche .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@keyframes monte{to{opacity:1;transform:none}}
+@media (max-width:600px){.titre{width:84vw}.encre{left:-60%;right:-60%}.hero{padding-top:200px}}
+</style>
+<main>
+<section class="hero" id="accueil">
+  <h1 style="margin:0"><img class="titre" src="img/titre.svg" alt="portfolio, Hugo Iwaszkiw" width="1191" height="439"></h1>
+  <div class="accroche">
+    <p><b data-fr="Graphiste freelance à Bordeaux." data-en="Freelance graphic designer in Bordeaux.">Graphiste freelance à Bordeaux.</b> <span data-fr="Logos, affiches, signalétique et visuels pour vos réseaux sociaux." data-en="Logos, posters, signage and visuals for your social media.">Logos, affiches, signalétique et visuels pour vos réseaux sociaux.</span></p>
+    <div class="actions">
+      <a class="bouton plein" href="#work" data-fr="Voir mon travail" data-en="See my work">Voir mon travail</a>
+      <a class="bouton" href="#contact" data-fr="Me contacter" data-en="Contact me">Me contacter</a>
+    </div>
   </div>
 </section>
 
+<style>
+.sec{padding:clamp(72px,10vw,140px) 0;position:relative}
+.sec h2{font:600 clamp(32px,5vw,56px)/1.05 Inter,sans-serif;letter-spacing:-1.5px;margin:0 0 clamp(24px,4vw,44px)}
+.apropos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.bio{font-size:clamp(17px,1.5vw,19px);line-height:1.6;max-width:460px;margin:0}
+.services{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;max-width:520px}
+.services li{border-top:1.5px solid var(--encre);padding-top:10px}
+.services b{display:block;font-weight:600;margin-bottom:2px}
+.services span{color:var(--doux);font-size:14px;line-height:1.45}
+.courrier{position:relative;justify-self:center;width:min(100%,360px);margin:60px 0}
+.timbre{display:block;width:100%;height:auto;transform:rotate(3deg);filter:drop-shadow(0 6px 10px rgb(0 0 0 / .18));transition:transform .35s}
+.courrier:hover .timbre{transform:rotate(1deg) translateY(-4px)}
+.classe{position:absolute;z-index:2;left:4%;top:-44px;font:400 clamp(20px,2vw,26px)/1 "Special Elite",monospace;color:#5c5c5c;letter-spacing:1px;transform:rotate(-2deg);opacity:.85;white-space:nowrap;filter:url(#rugueux)}
+.tampon{position:absolute;left:-30%;bottom:-12%;width:68%;height:auto;opacity:.82;transform:rotate(-8deg);pointer-events:none}
+@media(max-width:820px){.apropos{grid-template-columns:1fr}.courrier{width:min(66vw,300px)}.classe{left:auto;right:-6%;top:auto;bottom:-34px;font-size:20px}}
+@media(max-width:480px){.services{grid-template-columns:1fr}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rugueux"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<section class="sec" id="about"><div class="wrap">
+  <div class="apropos">
+    <div class="courrier">
+      <span class="classe" aria-hidden="true" data-fr="PREMIÈRE CLASSE" data-en="FIRST CLASS">PREMIÈRE CLASSE</span>
+      <img class="timbre" src="img/timbre.webp" alt="Timbre avec la photo d'Hugo Iwaszkiw" width="535" height="772" loading="lazy">
+      <svg class="tampon" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="haut" d="M30 100 A70 70 0 0 1 170 100"/><path id="bas" d="M24 100 A76 76 0 0 0 176 100"/></defs>
+        <g filter="url(#rugueux)" fill="none" stroke="#5c5c5c"><circle cx="100" cy="100" r="92" stroke-width="4"/><circle cx="100" cy="100" r="54" stroke-width="2"/></g>
+        <g filter="url(#rugueux)" fill="#5c5c5c" font-family="'Special Elite',monospace">
+          <text font-size="21" letter-spacing="5"><textPath href="#haut" startOffset="50%" text-anchor="middle">BORDEAUX</textPath></text>
+          <text font-size="17" letter-spacing="3"><textPath href="#bas" startOffset="50%" text-anchor="middle">STUDIO CANCRI</textPath></text>
+          <text x="100" y="98" font-size="20" text-anchor="middle">HUGO</text>
+          <text x="100" y="120" font-size="14" text-anchor="middle" id="annee-tampon">2026</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h2 data-fr="À propos" data-en="About">À propos</h2>
+      <p class="bio" data-fr="Passionné par la création visuelle depuis toujours, je conçois des logos, des affiches et des supports de communication pour les commerces et les marques. Formé en art et en communication, je dessine tout moi-même, du croquis au fichier prêt à imprimer, et je me forme aussi à la 3D et au montage vidéo." data-en="I have always loved making things people look at: I design logos, posters and communication material for shops and brands. Trained in art and communication, I draw everything myself, from the first sketch to the print-ready file, and I am also learning 3D and video editing.">Passionné par la création visuelle depuis toujours, je conçois des logos, des affiches et des supports de communication pour les commerces et les marques. Formé en art et en communication, je dessine tout moi-même, du croquis au fichier prêt à imprimer, et je me forme aussi à la 3D et au montage vidéo.</p>
+      <ul class="services">
+        <li><b data-fr="Logo &amp; identité" data-en="Logo &amp; identity">Logo &amp; identité</b><span data-fr="Logo, couleurs, déclinaisons." data-en="Logo, colours, variations.">Logo, couleurs, déclinaisons.</span></li>
+        <li><b data-fr="Affiches &amp; flyers" data-en="Posters &amp; flyers">Affiches &amp; flyers</b><span data-fr="Événements, promos, imprimés." data-en="Events, promotions, print.">Événements, promos, imprimés.</span></li>
+        <li><b data-fr="Signalétique" data-en="Signage">Signalétique</b><span data-fr="Panneaux et bannières pour votre lieu." data-en="Signs and banners for your venue.">Panneaux et bannières pour votre lieu.</span></li>
+        <li><b data-fr="Réseaux sociaux" data-en="Social media">Réseaux sociaux</b><span data-fr="Posts et stories à vos couleurs." data-en="Posts and stories in your brand style.">Posts et stories à vos couleurs.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+/* Étude de cas */
+.etude{margin:0 0 clamp(56px,8vw,96px)}
+.etude-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:24px}
+.etude-tete small{display:block;font-size:13px;font-weight:600;color:var(--doux);margin-bottom:6px}
+.etude-tete h3{margin:0;font:600 clamp(28px,3.6vw,42px)/1.05 Inter,sans-serif;letter-spacing:-1px}
+.etude-tete p{margin:0;color:var(--doux);max-width:560px}
+.etude-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+@media(max-width:760px){.etude-tete{grid-template-columns:1fr}}
+/* Galerie */
+.autres{font:600 clamp(22px,2.6vw,30px)/1.1 Inter,sans-serif;letter-spacing:-.5px;margin:0 0 18px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.filtres button{font:500 13px/1 Inter,sans-serif;border:1.5px solid var(--encre);background:var(--papier);color:var(--encre);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:42px}
+.filtres button[aria-pressed=true]{background:var(--encre);color:var(--papier)}
+.galerie{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.projet{grid-column:span 4;margin:0}
+.projet.large{grid-column:span 6}
+.projet[hidden]{display:none}
+.galerie.sel .projet{grid-column:span 4}
+.galerie.sel .stories-p{grid-column:1/-1}
+.galerie.sel .large .tuile{aspect-ratio:4/3}
+.tuile{position:relative;aspect-ratio:4/3;background:var(--creme);border-radius:6px;overflow:hidden;display:grid;place-items:center}
+.large .tuile{aspect-ratio:16/10}
+.tuile img{grid-area:1/1;max-width:70%;max-height:62%;width:auto;height:auto;object-fit:contain;opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tuile img.vu{opacity:1}
+.tuile img.photo{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}
+.tuile img.haut{max-width:42%;max-height:74%}
+.tuile:has(.variantes) img:not(.photo){margin-bottom:34px;max-height:56%}
+.projet:hover .tuile img.vu{transform:scale(1.035)}
+.variantes{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:2}
+.variantes button{width:32px;height:32px;border-radius:50%;border:1.5px solid rgb(20 20 20 / .5);background:rgb(255 255 255 / .85);font:600 11px/1 Inter,sans-serif;color:var(--encre);cursor:pointer;padding:0}
+.variantes button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.projet figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:10px 2px 0;font-size:15px}
+.projet figcaption b{font-weight:600}
+.projet figcaption span{color:var(--doux);font-size:13px;text-align:right}
+.lien-site{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;margin-left:8px;white-space:nowrap;font-size:13px}
+.carte-p .tuile{perspective:1600px}
+.carte-f{width:74%;aspect-ratio:var(--ar);border:0;padding:0;background:none;cursor:pointer;transform:rotate(-2deg);transition:transform .3s;margin-bottom:18px}
+.carte-f:hover{transform:rotate(0) translateY(-3px)}
+.carte-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.carte-f.retournee .carte-in{transform:rotateY(180deg)}
+.tuile .carte-in img{opacity:1;max-width:none;max-height:none;margin:0;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;filter:drop-shadow(0 10px 12px rgb(0 0 0 / .18))}
+.tuile .carte-in .dos-c{transform:rotateY(180deg)}
+.astuce{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:var(--doux)}
+.affiche-p{grid-column:span 3}
+.galerie.sel .affiche-p{grid-column:span 4}
+.affiche-t{aspect-ratio:911/1289;width:100%;border:0;padding:0;cursor:zoom-in;background:#222}
+.zoom img.photo,.affiche-t img.photo{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.zoom:hover img.photo,.affiche-t:hover img.photo{transform:scale(1.03)}
+.panneau .tuile{aspect-ratio:16/10}
+.projet.panneau .tuile img{max-width:84%;max-height:60%}
+.photo-t{aspect-ratio:3/4;width:100%;border:0;padding:0;cursor:zoom-in}
+.banniere-p{grid-column:1/-1}
+.banniere-p .tuile{aspect-ratio:auto;padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px)}
+.banniere-p .tuile img{max-width:100%;max-height:none;width:100%}
+.stories-p{grid-column:1/-1}
+.carrousel{position:relative;background:var(--creme);border-radius:6px;padding:clamp(16px,2.4vw,28px) 0}
+.piste{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(16px,2.4vw,28px);scrollbar-width:none}
+.piste::-webkit-scrollbar{display:none}
+.story{flex:none;height:clamp(300px,36vw,460px);aspect-ratio:9/16;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;background:#ddd;box-shadow:0 8px 16px -10px rgb(0 0 0 / .4)}
+.story img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.story:hover img{transform:scale(1.03)}
+.fl{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--encre);background:var(--papier);color:var(--encre);display:grid;place-items:center;cursor:pointer;z-index:2}
+.fl.g{left:-10px}.fl.d{right:-10px}
+#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+#lb::backdrop{background:rgb(10 10 10 / .88)}
+#lb .lb-in{width:100%;height:100%;display:grid;place-items:center;padding:24px}
+#lb img{max-width:100%;max-height:calc(100vh - 48px);width:auto;height:auto;box-shadow:0 20px 50px rgb(0 0 0 / .5)}
+#lbFermer{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:24px;cursor:pointer}
+.vide{grid-column:1/-1;padding:60px 0;text-align:center;font:italic 400 26px/1.2 "Instrument Serif",serif;color:var(--doux)}
+@media(max-width:900px){.projet,.projet.large,.affiche-p,.galerie.sel .projet{grid-column:span 6}.fl{display:none}}
+@media(max-width:600px){.projet,.projet.large,.galerie.sel .projet{grid-column:1/-1}.affiche-p,.photo-p,.galerie.sel .affiche-p{grid-column:span 6}}
+</style>
+<section class="sec" id="work"><div class="wrap">
+  <h2 data-fr="Travail" data-en="Work">Travail</h2>
+
+  <article class="etude">
+    <div class="etude-tete">
+      <div>
+        <small data-fr="Étude de cas · Signalétique" data-en="Case study · Signage">Étude de cas · Signalétique</small>
+        <h3>Le Cube, Bordeaux</h3>
+      </div>
+      <p data-fr="Une boutique de créateurs bordelais qui est aussi un bar et des salons privatisables. Il fallait que les visiteurs comprennent tout de suite les trois espaces : j'ai créé la bannière de façade et les panneaux intérieurs, de la maquette jusqu'à la pose." data-en="A shop for Bordeaux designers that is also a bar and private event rooms. Visitors had to understand the three spaces at a glance: I designed the front banner and the indoor signs, from mock-up to installation.">Une boutique de créateurs bordelais qui est aussi un bar et des salons privatisables. Il fallait que les visiteurs comprennent tout de suite les trois espaces : j'ai créé la bannière de façade et les panneaux intérieurs, de la maquette jusqu'à la pose.</p>
+    </div>
+    <div class="etude-grille" id="etude"></div>
+  </article>
+
+  <p class="autres" data-fr="Autres projets" data-en="More projects">Autres projets</p>
+  <div class="filtres" role="group" aria-label="Filtrer">
+    <button type="button" data-f="sel" aria-pressed="true" data-fr="Sélection" data-en="Highlights">Sélection</button>
+    <button type="button" data-f="tout" aria-pressed="false" data-fr="Tout" data-en="All">Tout</button>
+    <button type="button" data-f="logo" aria-pressed="false" data-fr="Logos" data-en="Logos">Logos</button>
+    <button type="button" data-f="carte" aria-pressed="false" data-fr="Cartes de fidélité" data-en="Loyalty cards">Cartes de fidélité</button>
+    <button type="button" data-f="affiche" aria-pressed="false" data-fr="Affiches" data-en="Posters">Affiches</button>
+    <button type="button" data-f="reseaux" aria-pressed="false" data-fr="Réseaux sociaux" data-en="Social media">Réseaux sociaux</button>
+  </div>
+  <div class="galerie sel" id="galerie"></div>
+  <dialog id="lb" aria-label="Image en grand"><div class="lb-in"><img id="lbImg" alt=""></div><button type="button" id="lbFermer" aria-label="Fermer">×</button></dialog>
+</div></section>
+
+<style>
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:start}
+#contact h2{grid-column:1/-1}
+.projet-form{margin:0}
+.pf-titre{margin:0 0 20px;font:400 clamp(24px,2.4vw,30px)/1.2 "Instrument Serif",Georgia,serif}
+.pf-grille{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.pf-grille label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--doux)}
+.pf-large{grid-column:1/-1}
+.pf-grille input,.pf-grille textarea{font:400 16px/1.4 Inter,sans-serif;color:var(--encre);background:transparent;border:0;border-bottom:1.5px solid rgb(20 20 20 / .28);border-radius:0;padding:8px 0 10px;width:100%;resize:vertical;transition:border-color .2s}
+.pf-grille input:focus,.pf-grille textarea:focus{outline:none;border-color:var(--encre)}
+.pf-bas{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.pf-etat{font-size:14px;color:var(--doux)}
+.coord{padding-top:clamp(52px,5vw,62px)}
+.coord p{margin:0 0 10px;color:var(--doux);font-size:14px}
+.mail-gros{display:inline-block;font:600 clamp(18px,2.2vw,26px)/1.2 Inter,sans-serif;letter-spacing:-.5px;text-decoration:none;overflow-wrap:anywhere;border-bottom:2px solid currentColor;padding-bottom:4px;transition:border-color .2s}
+.mail-gros:hover{border-bottom-color:transparent}
+.coord .boutons{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+footer{padding:28px 0 40px;font-size:13px;color:var(--doux)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vers-lunat{color:var(--encre);font-weight:500;text-decoration:none;border-bottom:1.5px solid currentColor;padding:10px 0 2px}
+.vers-lunat:hover{border-bottom-color:transparent}
+@media(max-width:760px){#contact .wrap{grid-template-columns:minmax(0,1fr)}.coord{padding-top:44px}}
+@media(max-width:600px){.pf-grille{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="contact"><div class="wrap">
+  <h2 data-fr="Contact" data-en="Contact">Contact</h2>
+  <form class="projet-form" id="formProjet">
+    <p class="pf-titre" data-fr="Racontez-moi votre projet" data-en="Tell me about your project">Racontez-moi votre projet</p>
+    <div class="pf-grille">
+      <label><span data-fr="Nom" data-en="Last name">Nom</span><input name="nom" required autocomplete="family-name"></label>
+      <label><span data-fr="Prénom" data-en="First name">Prénom</span><input name="prenom" required autocomplete="given-name"></label>
+      <label class="pf-large"><span data-fr="Mail ou téléphone" data-en="Email or phone">Mail ou téléphone</span><input name="joindre" required autocomplete="email"></label>
+      <label class="pf-large"><span data-fr="Votre projet" data-en="Your project">Votre projet</span><textarea name="message" rows="5" required></textarea></label>
+    </div>
+    <div class="pf-bas"><button type="submit" class="bouton plein" data-fr="Envoyer" data-en="Send">Envoyer</button><span class="pf-etat" id="pfEtat" role="status"></span></div>
+  </form>
+  <div class="coord">
+    <p data-fr="Ou directement :" data-en="Or directly:">Ou directement :</p>
+    <a class="mail-gros" href="mailto:hugo.iwaszkiw@icloud.com">hugo.iwaszkiw@icloud.com</a>
+    <div class="boutons"><a class="bouton" href="https://www.instagram.com/studiocancri/" target="_blank" rel="noopener">Instagram</a><a class="bouton" href="https://www.linkedin.com/in/hugo-iwaszkiw-0b1149296/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+</div></section>
+<style>
+/* Carnet de croquis : pages qui se tournent vers le haut */
+.croquis{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.croquis p{margin:0 0 22px;color:var(--doux);max-width:340px}
+.nav-carnet{display:flex;align-items:center;gap:12px}
+.nav-carnet button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--encre);background:var(--papier);cursor:pointer;display:grid;place-items:center;color:var(--encre)}
+.nav-carnet button:disabled{opacity:.3;cursor:default}
+.nav-carnet span{font-size:14px;font-variant-numeric:tabular-nums;min-width:70px;text-align:center}
+.carnet{--w:min(500px,84vw,calc((100vh - 110px) / 1.4));width:var(--w);justify-self:center;perspective:2400px;transition:width .5s cubic-bezier(.3,.7,.2,1)}
+.croquis.grand{grid-template-columns:1fr;gap:28px}
+.croquis.grand .carnet{--w:min(820px,94vw,calc((100vh - 150px) / 1.37))}
+.croquis.grand .txt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.croquis.grand .txt h2{margin:0}
+.croquis.grand .txt p{display:none}
+.taille{margin-left:10px}
+.inter{position:relative;height:calc(var(--w) * 1.34);transform:rotate(-1.6deg);transition:transform .9s cubic-bezier(.4,.05,.2,1)}
+.carnet.ferme .inter{transform:translateY(-25%) rotate(-2.5deg)}
+/* dos du carnet (moitié basse) */
+.dos{position:absolute;left:0;right:0;bottom:0;height:50%;border-radius:4px 4px 20px 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,#262624,#151514);box-shadow:0 28px 30px -20px rgb(0 0 0 / .5),0 3px 6px rgb(0 0 0 / .25)}
+.pile{position:absolute;left:10px;right:9px;top:50%;height:calc(50% - 10px);border-radius:0 0 13px 14px;background:url(img/papier.jpg) 0 0/260px,#ede6d6;box-shadow:0 1px 0 #ddd5c1,0 2px 0 #f2ecdf,0 3px 0 #d3cbb6,0 4px 0 #efe9da,0 5px 0 #cbc3ad,0 6px 1px rgb(0 0 0 / .15)}
+.zone{position:absolute;left:0;right:0;height:50%;border:0;padding:0;background:none;cursor:pointer;z-index:150;-webkit-tap-highlight-color:transparent}
+.zone.haut{top:0}.zone.bas{bottom:0}
+.zone:disabled{cursor:default}
+/* feuilles qui tournent */
+.flip{position:absolute;top:50%;transform-origin:50% 0;transform-style:preserve-3d;transform:rotateZ(var(--t,0deg)) rotateX(0deg);transition:transform 1s cubic-bezier(.4,.05,.2,1)}
+.flip.tournee{transform:rotateZ(var(--t,0deg)) rotateX(180deg)}
+.flip.page{left:10px;right:9px;height:calc(50% - 10px)}
+.flip.couv{left:0;right:0;height:50%}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.page .face{background:url(img/papier.jpg) 0 0/260px,#ede6d6}
+.page .recto{border-radius:0 0 13px 14px}
+.page .verso{transform:rotateX(180deg);border-radius:14px 13px 0 0}
+.page .recto::before,.page .verso::before{content:"";position:absolute;inset:0;pointer-events:none}
+.page .recto::before{background:linear-gradient(180deg,rgb(60 45 20 / .22),rgb(60 45 20 / .07) 6%,transparent 15%),linear-gradient(90deg,rgb(0 0 0 / .04),transparent 8%,transparent 92%,rgb(0 0 0 / .05))}
+.page .verso::before{background:linear-gradient(0deg,rgb(60 45 20 / .22),rgb(60 45 20 / .07) 6%,transparent 15%),linear-gradient(90deg,rgb(0 0 0 / .04),transparent 8%,transparent 92%,rgb(0 0 0 / .05))}
+.couv .recto{border-radius:4px 4px 20px 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(170deg,#2a2a28,#161615 70%);box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),inset 0 -2px 3px rgb(0 0 0 / .4)}
+.couv .verso{transform:rotateX(180deg);border-radius:20px 18px 4px 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#1b1b1a}
+.couv .verso::after{content:"";position:absolute;left:10px;right:9px;top:10px;bottom:0;border-radius:13px 14px 0 0;background:url(img/papier.jpg) 0 0/260px,#ede6d6;box-shadow:inset 0 -10px 14px -8px rgb(60 45 20 / .25)}
+.face .ombre{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
+.flip.bouge .ombre{animation:ombre 1s ease-in-out}
+@keyframes ombre{40%{opacity:.18}}
+.dessin{position:absolute;inset:17% 11% 11%;border:1.5px dashed rgb(70 60 40 / .22);border-radius:5px;display:grid;place-items:center;font:italic 400 22px/1 "Instrument Serif",serif;color:#9a927f;transform:rotate(var(--d,0deg))}
+.verso .dessin{inset:11% 11% 17%}
+.dessin img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.dessin:has(img){border:0}
+/* reliure : coutures sur la pliure */
+.reliure{position:absolute;left:7%;right:7%;top:50%;height:9px;margin-top:-5px;display:flex;justify-content:space-between;z-index:160;pointer-events:none}
+.reliure b{width:11%;height:9px;border-radius:5px;background:linear-gradient(180deg,#4a4845,#2a2927 55%,#3d3b38);box-shadow:0 1px 1.5px rgb(0 0 0 / .45),inset 0 1px 0 rgb(255 255 255 / .12)}
+.reliure b:nth-child(2){transform:translateY(.5px) rotate(.6deg)}.reliure b:nth-child(4){transform:translateY(-.5px) rotate(-.5deg)}
+.carnet.ferme .reliure{top:50%;margin-top:-4px}
+@media(max-width:820px){.croquis{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="carnet" hidden><div class="wrap">
+  <div class="croquis">
+    <div class="txt">
+      <h2 data-fr="Carnet de croquis" data-en="Sketchbook">Carnet de croquis</h2>
+      <p data-fr="Clique sur le carnet pour l'ouvrir, puis sur la page du bas pour tourner et sur celle du haut pour revenir." data-en="Click the sketchbook to open it, then the bottom page to turn and the top one to go back.">Clique sur le carnet pour l'ouvrir, puis sur la page du bas pour tourner et sur celle du haut pour revenir.</p>
+      <div class="nav-carnet">
+        <button type="button" id="prec" aria-label="Page précédente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        <span id="compteur">1 / 1</span>
+        <button type="button" id="suiv" aria-label="Page suivante"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+        <button type="button" class="taille" id="taille" aria-label="Agrandir le carnet" aria-pressed="false"><svg id="icoTaille" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+      </div>
+    </div>
+    <div class="carnet ferme" id="leCarnet" aria-roledescription="carnet" aria-label="Carnet de croquis">
+      <div class="inter" id="inter">
+        <div class="dos"></div>
+        <div class="pile"></div>
+        <div id="feuilles"></div>
+        <div class="reliure"><b></b><b></b><b></b><b></b><b></b></div>
+        <button class="zone haut" type="button" id="zoneHaut" aria-label="Page précédente"></button>
+        <button class="zone bas" type="button" id="zoneBas" aria-label="Page suivante"></button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© <span id="annee"></span> Hugo Iwaszkiw · Studio Cancri · Bordeaux</span><a class="vers-lunat" href="https://lunat.fr" target="_blank" rel="noopener"><span data-fr="Je développe aussi Lunat, la fidélité NFC pour commerçants" data-en="I also build Lunat, NFC loyalty for local shops">Je développe aussi Lunat, la fidélité NFC pour commerçants</span> ↗</a></div></footer>
+
+<style>
+#taches{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+#taches img{user-select:none;pointer-events:none}
+</style>
+<div id="taches" aria-hidden="true"></div>
+
 <script>
 {
-const N=12,box=document.getElementById('pages');
-box.innerHTML=Array.from({length:N},(_,i)=>{
-  const f=`img/page-${String(i+1).padStart(2,'0')}.jpg`;
-  return `<a href="${f}" target="_blank" rel="noopener"><img src="${f}" width="1920" height="1080" alt="Portfolio de Hugo Iwaszkiw, page ${i+1}" ${i>1?'loading="lazy"':''}></a>`;
-}).join('');
+const calme=matchMedia('(prefers-reduced-motion: reduce)');
+document.getElementById('annee').textContent=document.getElementById('annee-tampon').textContent=new Date().getFullYear();
+
+/* ---------- Formulaire : colle ici ton identifiant Formspree (ex. 'xyzabcd') pour recevoir les messages directement par mail ---------- */
+const FORMSPREE='mnpvbnba';
+
+/* ---------- Langue FR / EN ---------- */
+let langue='fr';
+try{langue=localStorage.getItem('langue')||(navigator.language||'fr').slice(0,2)}catch(_){}
+if(langue!=='en')langue='fr';
+function traduire(l){
+  langue=l;document.documentElement.lang=l;
+  for(const el of document.querySelectorAll('[data-fr]'))el.textContent=el.dataset[l];
+  for(const b of document.querySelectorAll('.langue button'))b.setAttribute('aria-pressed',b.dataset.l===l);
+  try{localStorage.setItem('langue',l)}catch(_){}
+}
+for(const b of document.querySelectorAll('.langue button'))b.addEventListener('click',()=>traduire(b.dataset.l));
+
+/* ---------- Défilement : encre plus lente, logo qui se fond, annonce rangée ---------- */
+const encre=document.getElementById('encre'),logo=document.querySelector('.logo'),annonce=document.getElementById('annonce'),menuBtn=document.getElementById('menuBtn');
+const VITESSE_ENCRE=0.4; // 0 = encre fixe, 1 = défile comme la page
+let attente=false;
+function maj(){
+  attente=false;const y=scrollY;
+  encre.style.transform=`translateY(${-(calme.matches?y:y*VITESSE_ENCRE)}px)`;
+  encre.style.opacity=Math.max(0,1-y/(innerHeight*0.95)).toFixed(3);
+  const o=Math.max(0,1-y/160);logo.style.opacity=o.toFixed(2);logo.style.visibility=o?'visible':'hidden';
+  const range=y>80;
+  annonce.classList.toggle('range',range);menuBtn.classList.toggle('visible',range);
+  if(!range)fermerMenu();
+}
+function fermerMenu(){annonce.classList.remove('ouvert');menuBtn.setAttribute('aria-expanded','false')}
+menuBtn.addEventListener('click',()=>{const o=annonce.classList.toggle('ouvert');menuBtn.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(annonce.classList.contains('ouvert')&&!e.target.closest('.annonce,.menu-btn'))fermerMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape')fermerMenu()});
+addEventListener('scroll',()=>{if(!attente){attente=true;requestAnimationFrame(maj)}},{passive:true});
+requestAnimationFrame(()=>requestAnimationFrame(maj));
+setTimeout(()=>{encre.style.transition='none'},1400);
+
+/* ---------- Languettes qui se déchirent ---------- */
+for(const b of document.querySelectorAll('.bande')){
+  b.addEventListener('click',()=>{
+    const cible=document.getElementById(b.dataset.cible);
+    if(b.classList.contains('partie')){cible.scrollIntoView();fermerMenu();return}
+    const r=b.getBoundingClientRect();
+    if(!calme.matches){
+      const m=document.createElement('div');m.className='morceau';
+      m.style.cssText+=`left:${r.left}px;top:${r.top}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px`;
+      m.innerHTML=b.innerHTML;document.body.appendChild(m);
+      const sens=Math.random()<.5?-1:1;
+      m.animate([
+        {transform:'rotate(-3deg)'},
+        {transform:`translate(${sens*6}px,10px) rotate(${-3+sens*8}deg)`,offset:.18},
+        {transform:`translate(${sens*60}px,${innerHeight*0.7}px) rotate(${sens*65}deg)`,opacity:0}
+      ],{duration:1100,easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'}).onfinish=()=>m.remove();
+    }
+    b.classList.add('partie');
+    setTimeout(()=>{cible.scrollIntoView();fermerMenu()},calme.matches?0:350);
+    setTimeout(()=>{b.classList.remove('partie');b.classList.add('repousse');setTimeout(()=>b.classList.remove('repousse'),600)},6000);
+  });
+}
+
+/* ---------- Travail ----------
+   Ajoute tes projets ici.
+   cat : logo, carte, affiche, reseaux, cube (= étude de cas Le Cube)
+   sel : true = visible dans « Sélection »
+   v : variantes (src + style : photo = remplit la case, haut = logo vertical ; dy = décalage vers le bas en px) */
+const PROJETS=[
+  // Étude de cas Le Cube
+  {nom:'Bannière de façade',type:{fr:'Bannière',en:'Banner'},cat:'cube',forme:'banniere-p',v:[{src:'img/signa/banniere.webp'}]},
+  {nom:'Bar',type:{fr:'Panneau',en:'Sign'},cat:'cube',forme:'panneau',v:[{src:'img/signa/bar-h.webp'},{src:'img/signa/bar-v1-h.webp'},{src:'img/signa/bar-v2-h.webp'}]},
+  {nom:'Salons',type:{fr:'Panneau',en:'Sign'},cat:'cube',forme:'panneau',v:[{src:'img/signa/salons-h.webp'},{src:'img/signa/salons-v1-h.webp'},{src:'img/signa/salons-v2-h.webp'}]},
+  {nom:'Boutique',type:{fr:'Panneau',en:'Sign'},cat:'cube',forme:'panneau',v:[{src:'img/signa/boutique-v1-h.webp'}]},
+  {nom:{fr:'Façade',en:'Shop front'},type:{fr:'Posé',en:'Installed'},cat:'cube',photo:'img/situ/facade.jpg'},
+  {nom:{fr:'Intérieur',en:'Inside'},type:{fr:'Posé',en:'Installed'},cat:'cube',photo:'img/situ/interieur.jpg'},
+  {nom:{fr:'Sortie d\'impression',en:'Fresh off the press'},type:{fr:'Imprimé',en:'Printed'},cat:'cube',photo:'img/situ/impression.jpg'},
+  // Logos
+  {nom:'Scënya',type:{fr:'Association de festivals rock',en:'Rock festival association'},cat:'logo',sel:true,large:true,v:[{src:'img/logos/scenya.webp'},{src:'img/logos/scenya-neon.jpg',style:'photo'}]},
+  {nom:"Dance Machine 80's",type:{fr:'Laverie · identité',en:'Laundromat · identity'},cat:'logo',sel:true,v:[{src:'img/logos/dm.webp'},{src:'img/logos/dm-long.webp'}]},
+  {nom:'Studio Cancri',type:{fr:'Mon studio',en:'My studio'},cat:'logo',large:true,v:[{src:'img/logos/cancri.webp',dy:26},{src:'img/logos/cancri-rond.webp',style:'haut'}]},
+  {nom:'Le Libroire',type:{fr:'Librairie',en:'Bookshop'},cat:'logo',v:[{src:'img/logos/libroire.webp'}]},
+  {nom:'Lunat',type:{fr:'App de fidélité NFC',en:'NFC loyalty app'},cat:'logo',lien:'https://lunat.fr',v:[{src:'img/logos/lunat.webp'}]},
+  {nom:'True Event',type:{fr:'Organisation d\'événements',en:'Event planning'},cat:'logo',v:[{src:'img/logos/te.webp',style:'haut'}]},
+  {nom:'True Studio',type:{fr:'Vidéo événementielle',en:'Event filming'},cat:'logo',large:true,v:[{src:'img/logos/true.webp'}]},
+  // Cartes de fidélité (clic = la carte se retourne)
+  {nom:'MOME × Lunat',type:{fr:'Carte NFC',en:'NFC card'},cat:'carte',sel:true,recto:'img/cartes/mome-recto.webp',verso:'img/cartes/mome-verso.webp',ratio:867/549},
+  {nom:"Dance Machine 80's",type:{fr:'Carte de fidélité',en:'Loyalty card'},cat:'carte',recto:'img/cartes/dm-recto.webp',verso:'img/cartes/dm-verso.webp',ratio:865/560},
+  {nom:'Bioburger',type:{fr:'Carte VIP',en:'VIP card'},cat:'carte',recto:'img/cartes/bb-recto.webp',verso:'img/cartes/bb-verso.webp',ratio:861/558},
+  // Réseaux sociaux
+  {nom:'Hans Amsterdam',type:{fr:'Stories Instagram',en:'Instagram stories'},cat:'reseaux',sel:true,stories:['kiprokant','kroket','resolution','frites','hotdog','cheesy','hansburger','hansdog','snacks'].map(n=>'img/hans/'+n+'.jpg')},
+  // Affiches (clic = s'ouvre en grand)
+  {nom:'Triathlon de Bordeaux',type:{fr:'Affiche',en:'Poster'},cat:'affiche',sel:true,src:'img/affiches/triathlon.jpg'},
+  {nom:'Lando Norris',type:{fr:'Affiche',en:'Poster'},cat:'affiche',sel:true,src:'img/affiches/lando.jpg'},
+  {nom:'Shoreline Mafia',type:{fr:'Affiche',en:'Poster'},cat:'affiche',sel:true,src:'img/affiches/shoreline.jpg'},
+  {nom:'The Romantic Tour',type:{fr:'Affiche',en:'Poster'},cat:'affiche',src:'img/affiches/romantic.jpg'}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txt=(o,cle)=>typeof o==='string'?esc(o):`<span data-fr="${esc(o.fr)}" data-en="${esc(o.en)}">${esc(o[langue]||o.fr)}</span>`;
+const legende=p=>`<figcaption><b>${txt(p.nom)}${p.lien?`<a class="lien-site" href="${p.lien}" target="_blank" rel="noopener">${esc(p.lien.replace(/^https?:\/\//,''))} ↗</a>`:''}</b><span data-fr="${esc(p.type.fr)}" data-en="${esc(p.type.en)}">${esc(p.type[langue]||p.type.fr)}</span></figcaption>`;
+const nomBrut=p=>typeof p.nom==='string'?p.nom:p.nom.fr;
+const ICO_G='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+const ICO_D='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+function rendu(p){
+  const n=esc(nomBrut(p)),attr=`data-cat="${p.cat}"${p.sel?' data-sel="1"':''}`;
+  if(p.recto)return `<figure class="projet carte-p" ${attr}>
+  <div class="tuile"><button type="button" class="carte-f" style="--ar:${p.ratio}" aria-label="${n} : retourner la carte"><span class="carte-in"><img src="${p.recto}" alt="${n}, recto" loading="lazy"><img class="dos-c" src="${p.verso}" alt="${n}, verso" loading="lazy"></span></button>
+  <span class="astuce" data-fr="Cliquez pour retourner" data-en="Click to flip">Cliquez pour retourner</span></div>${legende(p)}</figure>`;
+  if(p.photo)return `<figure class="projet photo-p" ${attr}>
+  <button type="button" class="tuile zoom photo-t" data-grand="${p.photo}" aria-label="${n} : voir en grand"><img class="vu photo" src="${p.photo}" alt="${n}" loading="lazy"></button>${legende(p)}</figure>`;
+  if(p.stories)return `<figure class="projet stories-p" ${attr}>
+  <div class="carrousel"><div class="piste">${p.stories.map((src,j)=>`<button type="button" class="story zoom" data-grand="${src}" aria-label="${n}, story ${j+1} : voir en grand"><img src="${src}" alt="${n}, story ${j+1}" loading="lazy"></button>`).join('')}</div>
+  <button type="button" class="fl g" aria-label="Précédent">${ICO_G}</button><button type="button" class="fl d" aria-label="Suivant">${ICO_D}</button></div>${legende(p)}</figure>`;
+  if(p.src)return `<figure class="projet affiche-p" ${attr}>
+  <button type="button" class="tuile affiche-t zoom" data-grand="${p.src}" aria-label="${n} : voir en grand"><img class="vu photo" src="${p.src}" alt="Affiche ${n}" loading="lazy"></button>${legende(p)}</figure>`;
+  return `<figure class="projet${p.large?' large':''}${p.forme?' '+p.forme:''}" ${attr}>
+  <div class="tuile">${p.v.map((v,j)=>`<img src="${v.src}" alt="${n}, version ${j+1}" class="${v.style||''}${j?'':' vu'}"${v.dy?` style="margin-top:${v.dy}px"`:''} loading="lazy">`).join('')}
+  ${p.v.length>1?`<div class="variantes">${p.v.map((v,j)=>`<button type="button" data-j="${j}" aria-pressed="${!j}" aria-label="Version ${j+1}">${j+1}</button>`).join('')}</div>`:''}</div>
+  ${legende(p)}</figure>`;
+}
+document.getElementById('etude').innerHTML=PROJETS.filter(p=>p.cat==='cube').map(rendu).join('');
+const gal=document.getElementById('galerie');
+gal.innerHTML=PROJETS.filter(p=>p.cat!=='cube').map(rendu).join('')+'<p class="vide" hidden data-fr="Bientôt ici." data-en="Coming soon.">Bientôt ici.</p>';
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+document.getElementById('work').addEventListener('click',e=>{
+  const c=e.target.closest('.carte-f');if(c){c.classList.toggle('retournee');return}
+  const fl=e.target.closest('.fl');if(fl){const pi=fl.parentNode.querySelector('.piste');pi.scrollBy({left:(fl.classList.contains('d')?1:-1)*pi.clientWidth*.8,behavior:calme.matches?'auto':'smooth'});return}
+  const a=e.target.closest('.zoom');if(a){lbImg.src=a.dataset.grand;lbImg.alt=a.querySelector('img').alt;try{lb.showModal()}catch(_){};return}
+  const b=e.target.closest('.variantes button');if(!b)return;
+  const t=b.closest('.tuile'),j=+b.dataset.j;
+  t.querySelectorAll('img').forEach((im,k)=>im.classList.toggle('vu',k===j));
+  t.querySelectorAll('.variantes button').forEach((x,k)=>x.setAttribute('aria-pressed',k===j));
+});
+document.getElementById('lbFermer').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-in'))lb.close()});
+const vide=gal.querySelector('.vide');
+function filtrer(f){
+  let n=0;
+  document.querySelectorAll('.filtres button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  gal.classList.toggle('sel',f==='sel');
+  gal.querySelectorAll('.projet').forEach(p=>{const ok=f==='tout'||(f==='sel'?p.dataset.sel:p.dataset.cat===f);p.hidden=!ok;n+=!!ok});
+  vide.hidden=n>0;
+}
+for(const b of document.querySelectorAll('.filtres button'))b.addEventListener('click',()=>filtrer(b.dataset.f));
+filtrer('sel');
+traduire(langue);
+
+/* ---------- Formulaire projet ---------- */
+const etat=document.getElementById('pfEtat');
+document.getElementById('formProjet').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
+  const sujet='Nouveau projet · '+v('prenom')+' '+v('nom');
+  if(FORMSPREE){
+    etat.textContent=langue==='en'?'Sending…':'Envoi…';
+    try{
+      const r=await fetch('https://formspree.io/f/'+FORMSPREE,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+      if(!r.ok)throw 0;
+      f.reset();etat.textContent=langue==='en'?'Thank you! I will get back to you soon.':'Merci ! Je vous réponds très vite.';return;
+    }catch(_){etat.textContent=langue==='en'?'Something went wrong, please email me directly.':'Petit souci d\'envoi, écrivez-moi directement par mail.';return}
+  }
+  const corps=`${v('message')}\n\n${v('prenom')} ${v('nom')}\n${v('joindre')}`;
+  location.href='mailto:hugo.iwaszkiw@icloud.com?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
+});
+
+/* ---------- Carnet de croquis ---------- */
+// Mets tes dessins ici : src = chemin de l'image (laisse vide pour un emplacement vide)
+const DESSINS=[
+  {src:''},{src:''},{src:''},{src:''},{src:''},{src:''},{src:''},{src:''},{src:''},{src:''}
+];
+{
+const box=document.getElementById('feuilles'),carnet=document.getElementById('leCarnet');
+const pages=Math.ceil(DESSINS.length/2);
+const tilt=()=>`${(Math.random()-.5)*1.1}deg`;
+const face=(d,n)=>`<div class="dessin" style="--d:${tilt()}">${d&&d.src?`<img src="${d.src}" alt="Dessin ${n}" loading="lazy">`:`Dessin ${n}`}</div><div class="ombre"></div>`;
+let html=`<div class="flip couv"><div class="face recto"><div class="ombre"></div></div><div class="face verso"><div class="ombre"></div></div></div>`;
+for(let i=0;i<pages;i++)html+=`<div class="flip page" style="--t:${(Math.random()-.5)*.7}deg"><div class="face recto">${face(DESSINS[2*i],2*i+1)}</div><div class="face verso">${face(DESSINS[2*i+1],2*i+2)}</div></div>`;
+box.innerHTML=html;
+const F=[...box.children],N=F.length;let tour=0;
+const cpt=document.getElementById('compteur'),prec=document.getElementById('prec'),suiv=document.getElementById('suiv'),zh=document.getElementById('zoneHaut'),zb=document.getElementById('zoneBas');
+function ordre(anime){
+  F.forEach((f,i)=>{const t=i<tour;f.classList.toggle('tournee',t);f.style.zIndex=t?10+i:100-i});
+  if(anime!=null)F[anime].style.zIndex=140;
+  carnet.classList.toggle('ferme',tour===0);
+  cpt.textContent=tour===0?(langue==='en'?'Closed':'Fermé'):`${tour} / ${N-1}`;
+  prec.disabled=zh.disabled=tour===0;suiv.disabled=zb.disabled=tour===N;
+}
+function aller(d){
+  const n=tour+d;if(n<0||n>N)return;
+  const anime=d>0?tour:n;tour=n;ordre(anime);
+  const f=F[anime];f.classList.remove('bouge');void f.offsetWidth;f.classList.add('bouge');
+  clearTimeout(aller.t);aller.t=setTimeout(()=>ordre(),1000);
+}
+suiv.onclick=zb.onclick=()=>aller(1);prec.onclick=zh.onclick=()=>aller(-1);
+for(const b of document.querySelectorAll('.langue button'))b.addEventListener('click',()=>ordre());
+const croquis=document.querySelector('.croquis'),btT=document.getElementById('taille'),ico=document.getElementById('icoTaille');
+btT.onclick=()=>{
+  const g=croquis.classList.toggle('grand');
+  btT.setAttribute('aria-pressed',g);btT.setAttribute('aria-label',g?'Réduire le carnet':'Agrandir le carnet');
+  ico.innerHTML=g?'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>':'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>';
+  setTimeout(()=>scrollTo({top:document.querySelector('.croquis .txt').getBoundingClientRect().top+scrollY-24,behavior:calme.matches?'auto':'smooth'}),520);
+};
+document.querySelector('.carnet').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight')aller(1);if(e.key==='ArrowUp'||e.key==='ArrowLeft')aller(-1)});
+ordre();
+}
+
+
+
+/* ---------- Tache d'encre au clic (ordinateur uniquement) ---------- */
+const REGLAGES={actif:true,max:3,garde:500,efface:800};
+const TACHES=[{src:'img/s1.webp',l:[75,105]},{src:'img/s2.webp',l:[48,66]},{src:'img/s3.webp',l:[44,60]}];
+for(const t of TACHES){const i=new Image();i.src=t.src}
+const zone=document.getElementById('taches');
+const hasard=(a,b)=>a+Math.random()*(b-a);
+function tache(x,y){
+  if(!REGLAGES.actif||calme.matches)return;
+  while(zone.children.length>=REGLAGES.max)zone.firstChild.remove();
+  const t=TACHES[Math.floor(Math.random()*TACHES.length)],L=hasard(...t.l);
+  const img=document.createElement('img');img.src=t.src;img.alt='';
+  img.style.cssText=`position:absolute;width:${L}px;height:auto;left:${x}px;top:${y}px;margin:${-L/2}px 0 0 ${-L/2}px`;
+  zone.appendChild(img);
+  const rot=hasard(0,360),flip=Math.random()<.5?-1:1;
+  img.animate([{transform:`rotate(${rot}deg) scale(${.3*flip},.3)`},{transform:`rotate(${rot}deg) scale(${1.06*flip},1.06)`,offset:.65},{transform:`rotate(${rot}deg) scale(${flip},1)`}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  img.animate([{opacity:1},{opacity:0}],{duration:REGLAGES.efface,delay:REGLAGES.garde+240,easing:'ease-in',fill:'forwards'}).onfinish=()=>img.remove();
+}
+addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return; // pas de tache sur mobile
+  if(e.target.closest('a,button,input,textarea,label'))return;
+  tache(e.clientX,e.clientY);
+});
 }
 </script>
 </body>
